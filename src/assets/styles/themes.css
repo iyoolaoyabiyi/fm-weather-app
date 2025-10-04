@@ -1,0 +1,25 @@
+:root, [data-theme="light"] {
+  --bg-card: #262540;
+  --bg-dropdown: #302f4a;
+  --bg-page: #02012c;
+  --border-focus: #02012c;
+  --border-subtle: #3c3b5e;
+  --btn-dropdown-active: #302f4a;
+  --btn-dropdown-default: transparent;
+  --btn-dropdown-focus: #302f4a;
+  --btn-dropdown-hover: #302f4a;
+  --btn-primary-active: #4658d9;
+  --btn-primary-default: #4658d9;
+  --btn-primary-hover: #2b189c;
+  --btn-primary-outline: #4658d9;
+  --btn-secondary-default: #262540;
+  --btn-secondary-focus: #302f4a;
+  --btn-secondary-hover: #302f4a;
+  --divider: #3c3b5e;
+  --input-default: #262540;
+  --input-focus: #262540;
+  --input-hover: #302f4a;
+  --outline-focus: #fff;
+  --text-default: #fff;
+  --text-input: #d4d3d9;
+}

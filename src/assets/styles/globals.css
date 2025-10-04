@@ -1,1 +1,193 @@
-@import url('tailwindcss');
+@import './tokens.css';
+@import './themes.css';
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/dm-sans-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/dm-sans-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/dm-sans-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+
+@theme {
+  --font-sans: var(--type-font-sans);
+  --font-display: var(--type-font-display);
+  --color-neutral-0: var(--color-neutral-0);
+  --color-neutral-200: var(--color-neutral-200);
+  --color-neutral-300: var(--color-neutral-300);
+  --color-neutral-600: var(--color-neutral-600);
+  --color-neutral-700: var(--color-neutral-700);
+  --color-neutral-800: var(--color-neutral-800);
+  --color-neutral-900: var(--color-neutral-900);
+  --color-orange-500: var(--color-orange-500);
+  --color-blue-500: var(--color-blue-500);
+  --color-blue-700: var(--color-blue-700);
+  --color-transparent: var(--color-transparent);
+  --spacing-0: var(--spacing-0);
+  --spacing-025: var(--spacing-025);
+  --spacing-050: var(--spacing-050);
+  --spacing-075: var(--spacing-075);
+  --spacing-100: var(--spacing-100);
+  --spacing-125: var(--spacing-125);
+  --spacing-150: var(--spacing-150);
+  --spacing-200: var(--spacing-200);
+  --spacing-250: var(--spacing-250);
+  --spacing-300: var(--spacing-300);
+  --spacing-400: var(--spacing-400);
+  --spacing-500: var(--spacing-500);
+  --spacing-600: var(--spacing-600);
+  --spacing-800: var(--spacing-800);
+  --spacing-1000: var(--spacing-1000);
+  --spacing-1200: var(--spacing-1200);
+  --spacing-1400: var(--spacing-1400);
+  --spacing-1600: var(--spacing-1600);
+  --spacing-1800: var(--spacing-1800);
+  --radius-0: var(--radii-0);
+  --radius-4: var(--radii-4);
+  --radius-6: var(--radii-6);
+  --radius-8: var(--radii-8);
+  --radius-10: var(--radii-10);
+  --radius-12: var(--radii-12);
+  --radius-16: var(--radii-16);
+  --radius-20: var(--radii-20);
+  --radius-24: var(--radii-24);
+  --radius-full: var(--radii-full);
+  --font-size-14: var(--type-size-14);
+  --font-size-16: var(--type-size-16);
+  --font-size-18: var(--type-size-18);
+  --font-size-20: var(--type-size-20);
+  --font-size-28: var(--type-size-28);
+  --font-size-32: var(--type-size-32);
+  --font-size-52: var(--type-size-52);
+  --font-size-96: var(--type-size-96);
+  --leading-100: var(--type-leading-100);
+  --leading-120: var(--type-leading-120);
+  --tracking-tight: var(--type-tracking-tight);
+  --tracking-normal: var(--type-tracking-normal);
+  --font-weight-300: var(--type-weight-300);
+  --font-weight-400: var(--type-weight-400);
+  --font-weight-500: var(--type-weight-500);
+  --font-weight-600: var(--type-weight-600);
+  --font-weight-700: var(--type-weight-700);
+  --screen-xxs: var(--breakpoints-xxs);
+  --screen-xs: var(--breakpoints-xs);
+  --screen-sm: var(--breakpoints-sm);
+  --screen-md: var(--breakpoints-md);
+  --screen-lg: var(--breakpoints-lg);
+  --screen-xl: var(--breakpoints-xl);
+  --screen-2xl: var(--breakpoints-2xl);
+  --screen-3xl: var(--breakpoints-3xl);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(
+      --font-sans,
+      'DM Sans',
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      Helvetica,
+      Arial,
+      'Apple Color Emoji',
+      'Segoe UI Emoji'
+    );
+    background-color: var(--bg-page);
+    color: var(--text-default);
+  }
+}
+
+@utility text-preset-1 {
+  font-family: var(--typography-text-display-1-font-family);
+  font-style: var(--typography-text-display-1-font-style, normal);
+  font-weight: var(--typography-text-display-1-font-weight);
+  font-size: var(--typography-text-display-1-font-size);
+  line-height: var(--typography-text-display-1-line-height);
+  letter-spacing: var(--typography-text-display-1-letter-spacing, normal);
+}
+
+@utility text-preset-2 {
+  font-family: var(--typography-text-display-2-font-family);
+  font-weight: var(--typography-text-display-2-font-weight);
+  font-size: var(--typography-text-display-2-font-size);
+  line-height: var(--typography-text-display-2-line-height);
+  letter-spacing: var(--typography-text-display-2-letter-spacing, normal);
+}
+
+@utility text-preset-3 {
+  font-family: var(--typography-text-display-3-font-family);
+  font-weight: var(--typography-text-display-3-font-weight);
+  font-size: var(--typography-text-display-3-font-size);
+  line-height: var(--typography-text-display-3-line-height);
+}
+
+@utility text-preset-4 {
+  font-family: var(--typography-text-display-4-font-family);
+  font-weight: var(--typography-text-display-4-font-weight);
+  font-size: var(--typography-text-display-4-font-size);
+  line-height: var(--typography-text-display-4-line-height);
+}
+
+@utility text-preset-5 {
+  font-family: var(--typography-text-title-1-font-family);
+  font-weight: var(--typography-text-title-1-font-weight);
+  font-size: var(--typography-text-title-1-font-size);
+  line-height: var(--typography-text-title-1-line-height);
+}
+
+@utility text-preset-6 {
+  font-family: var(--typography-text-title-2-font-family);
+  font-weight: var(--typography-text-title-2-font-weight);
+  font-size: var(--typography-text-title-2-font-size);
+  line-height: var(--typography-text-title-2-line-height);
+}
+
+@utility text-preset-7 {
+  font-family: var(--typography-text-body-1-font-family);
+  font-weight: var(--typography-text-body-1-font-weight);
+  font-size: var(--typography-text-body-1-font-size);
+  line-height: var(--typography-text-body-1-line-height);
+}
+
+@utility text-preset-8 {
+  font-family: var(--typography-text-body-2-font-family);
+  font-weight: var(--typography-text-body-2-font-weight);
+  font-size: var(--typography-text-body-2-font-size);
+  line-height: var(--typography-text-body-2-line-height);
+}

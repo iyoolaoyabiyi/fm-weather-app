@@ -1,0 +1,200 @@
+{
+  "color": {
+    "neutral": {
+      "0": { "value": "#ffffff" },
+      "200": { "value": "#d4d3d9" },
+      "300": { "value": "#acacb7" },
+      "600": { "value": "#3c3b5e" },
+      "700": { "value": "#302f4a" },
+      "800": { "value": "#262540" },
+      "900": { "value": "#02012c" }
+    },
+    "orange": {
+      "500": { "value": "#ff820a" }
+    },
+    "blue": {
+      "500": { "value": "#4658d9" },
+      "700": { "value": "#2b189c" }
+    },
+    "transparent": { "value": "transparent" }
+  },
+  "type": {
+    "font": {
+      "sans": {
+        "value": "'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'"
+      },
+      "display": {
+        "value": "'Bricolage Grotesque', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'"
+      }
+    },
+    "size": {
+      "96": { "value": "96px" },
+      "52": { "value": "52px" },
+      "32": { "value": "32px" },
+      "28": { "value": "28px" },
+      "20": { "value": "20px" },
+      "18": { "value": "18px" },
+      "16": { "value": "16px" },
+      "14": { "value": "14px" }
+    },
+    "leading": {
+      "100": { "value": 1 },
+      "120": { "value": 1.2 }
+    },
+    "tracking": {
+      "tight": { "value": "-2px" },
+      "normal": { "value": "0" }
+    },
+    "weight": {
+      "300": { "value": 300 },
+      "400": { "value": 400 },
+      "500": { "value": 500 },
+      "600": { "value": 600 },
+      "700": { "value": 700 }
+    }
+  },
+  "spacing": {
+    "0": { "value": "0px" },
+    "025": { "value": "2px" },
+    "050": { "value": "4px" },
+    "075": { "value": "6px" },
+    "100": { "value": "8px" },
+    "125": { "value": "10px" },
+    "150": { "value": "12px" },
+    "200": { "value": "16px" },
+    "250": { "value": "20px" },
+    "300": { "value": "24px" },
+    "400": { "value": "32px" },
+    "500": { "value": "40px" },
+    "600": { "value": "48px" },
+    "800": { "value": "64px" },
+    "1000": { "value": "80px" },
+    "1200": { "value": "96px" },
+    "1400": { "value": "112px" },
+    "1600": { "value": "128px" },
+    "1800": { "value": "140px" }
+  },
+  "radii": {
+    "0": { "value": "0px" },
+    "4": { "value": "4px" },
+    "6": { "value": "6px" },
+    "8": { "value": "8px" },
+    "10": { "value": "10px" },
+    "12": { "value": "12px" },
+    "16": { "value": "16px" },
+    "20": { "value": "20px" },
+    "24": { "value": "24px" },
+    "full": { "value": "999px" }
+  },
+  "breakpoints": {
+    "xxs": { "value": "320px" },
+    "xs": { "value": "375px" },
+    "sm": { "value": "640px" },
+    "md": { "value": "768px" },
+    "lg": { "value": "1024px" },
+    "xl": { "value": "1280px" },
+    "2xl": { "value": "1440px" },
+    "3xl": { "value": "1680px" }
+  },
+  "modes": {
+    "light": {
+      "bg": {
+        "page": { "value": "{color.neutral.900}" },
+        "card": { "value": "{color.neutral.800}" },
+        "dropdown": { "value": "{color.neutral.700}" }
+      },
+      "text": {
+        "default": { "value": "{color.neutral.0}" },
+        "input": { "value": "{color.neutral.200}" }
+      },
+      "btn": {
+        "primary": {
+          "default": { "value": "{color.blue.500}" },
+          "hover": { "value": "{color.blue.700}" },
+          "active": { "value": "{color.blue.500}" },
+          "outline": { "value": "{color.blue.500}" }
+        },
+        "secondary": {
+          "default": { "value": "{color.neutral.800}" },
+          "hover": { "value": "{color.neutral.700}" },
+          "focus": { "value": "{color.neutral.700}" }
+        },
+        "dropdown": {
+          "default": { "value": "{color.transparent}" },
+          "hover": { "value": "{color.neutral.700}" },
+          "focus": { "value": "{color.neutral.700}" },
+          "active": { "value": "{color.neutral.700}" }
+        }
+      },
+      "input": {
+        "default": { "value": "{color.neutral.800}" },
+        "hover": { "value": "{color.neutral.700}" },
+        "focus": { "value": "{color.neutral.800}" }
+      },
+      "border": {
+        "subtle": { "value": "{color.neutral.600}" },
+        "focus": { "value": "{color.neutral.900}" }
+      },
+      "divider": { "value": "{color.neutral.600}" },
+      "outline": {
+        "focus": { "value": "{color.neutral.0}" }
+      }
+    },
+    "dark": {}
+  },
+  "typography": {
+    "text": {
+      "display-1": {
+        "fontFamily": { "value": "{type.font.sans}" },
+        "fontStyle": { "value": "italic" },
+        "fontWeight": { "value": "{type.weight.600}" },
+        "fontSize": { "value": "{type.size.96}" },
+        "lineHeight": { "value": "{type.leading.100}" },
+        "letterSpacing": { "value": "{type.tracking.tight}" }
+      },
+      "display-2": {
+        "fontFamily": { "value": "{type.font.display}" },
+        "fontWeight": { "value": "{type.weight.700}" },
+        "fontSize": { "value": "{type.size.52}" },
+        "lineHeight": { "value": "{type.leading.120}" },
+        "letterSpacing": { "value": "{type.tracking.normal}" }
+      },
+      "display-3": {
+        "fontFamily": { "value": "{type.font.sans}" },
+        "fontWeight": { "value": "{type.weight.300}" },
+        "fontSize": { "value": "{type.size.32}" },
+        "lineHeight": { "value": "{type.leading.100}" }
+      },
+      "display-4": {
+        "fontFamily": { "value": "{type.font.sans}" },
+        "fontWeight": { "value": "{type.weight.700}" },
+        "fontSize": { "value": "{type.size.28}" },
+        "lineHeight": { "value": "{type.leading.120}" }
+      },
+      "title-1": {
+        "fontFamily": { "value": "{type.font.sans}" },
+        "fontWeight": { "value": "{type.weight.500}" },
+        "fontSize": { "value": "{type.size.20}" },
+        "lineHeight": { "value": "{type.leading.120}" }
+      },
+      "title-2": {
+        "fontFamily": { "value": "{type.font.sans}" },
+        "fontWeight": { "value": "{type.weight.500}" },
+        "fontSize": { "value": "{type.size.18}" },
+        "lineHeight": { "value": "{type.leading.120}" }
+      },
+      "body-1": {
+        "fontFamily": { "value": "{type.font.sans}" },
+        "fontWeight": { "value": "{type.weight.500}" },
+        "fontSize": { "value": "{type.size.16}" },
+        "lineHeight": { "value": "{type.leading.120}" }
+      },
+      "body-2": {
+        "fontFamily": { "value": "{type.font.sans}" },
+        "fontWeight": { "value": "{type.weight.500}" },
+        "fontSize": { "value": "{type.size.14}" },
+        "lineHeight": { "value": "{type.leading.120}" }
+      }
+    }
+  }
+}

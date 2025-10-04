@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 import type { StorybookConfig } from '@storybook/vue3-vite'
 
 const config: StorybookConfig = {
@@ -12,6 +14,19 @@ const config: StorybookConfig = {
   framework: {
     name: '@storybook/vue3-vite',
     options: {},
+  },
+  async viteFinal(config) {
+    const { default: tailwindcss } = await import('@tailwindcss/vite')
+    config.plugins = [...(config.plugins ?? []), tailwindcss()]
+    config.resolve = {
+      ...(config.resolve ?? {}),
+      alias: {
+        ...(config.resolve?.alias ?? {}),
+        '@': fileURLToPath(new URL('../src', import.meta.url)),
+      },
+    }
+
+    return config
   },
 }
 export default config

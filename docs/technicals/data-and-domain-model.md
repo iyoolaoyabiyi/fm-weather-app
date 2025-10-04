@@ -59,6 +59,10 @@ export interface WeatherBundle {
 
 ## WMO
 
+### Icons
+
+drizzle, fog, overcast, partly-cloudy, rain, snow, storm, sunny
+
 | Code       | Description                                      |
 | ---------- | ------------------------------------------------ |
 | 0          | Clear sky                                        |

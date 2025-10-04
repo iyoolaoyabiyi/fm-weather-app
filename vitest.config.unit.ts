@@ -13,5 +13,18 @@ export default defineConfig({
   test: {
     include: ['src/__tests__/**/*.unit.spec.ts'],
     environment: 'jsdom',
+    coverage: {
+      provider: 'v8',
+      reportsDirectory: 'coverage/unit',
+      reporter: ['text', 'lcov'],
+      include: ['src/**/*.{ts,tsx,vue}'],
+      exclude: ['src/__tests__/**', 'src/main.ts', 'src/lib/tokens.generated.ts', 'tokens/**'],
+      thresholds: {
+        lines: 85,
+        statements: 85,
+        functions: 85,
+        branches: 75,
+      },
+    },
   },
 })

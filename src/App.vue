@@ -1,11 +1,6 @@
-<script setup lang="ts"></script>
-
 <template>
-  <h1 class="text-5xl font-bold">FM Weather App</h1>
-  <p>
-    A project scaffold for
-    <a href="https://frontendmentor.io/" target="_blank" rel="noopener">FM30Hackathon</a> challenge
-  </p>
+  <main>
+    <h1 class="text-preset-2">FM Weather App</h1>
+    <p class="text-preset-5">A scaffold for the hackathon challenge.</p>
+  </main>
 </template>
-
-<style scoped></style>

@@ -1,4 +1,20 @@
-/** @type {import("stylelint").Config} */
+/** @type {import('stylelint').Config} */
 export default {
-  "extends": ["stylelint-config-standard"]
-};
+  extends: ['stylelint-config-standard'],
+  ignoreFiles: ['dist/**', 'coverage/**'],
+  overrides: [
+    {
+      files: ['**/*.vue'],
+      customSyntax: 'postcss-html',
+    },
+  ],
+  rules: {
+    'import-notation': null,
+    'at-rule-no-unknown': [
+      true,
+      {
+        ignoreAtRules: ['tailwind', 'apply', 'layer', 'theme', 'utility'],
+      },
+    ],
+  },
+}

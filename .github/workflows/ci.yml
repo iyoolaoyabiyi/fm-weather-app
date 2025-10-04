@@ -1,0 +1,293 @@
+name: Weather App Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  NODE_VERSION: 22.12.0
+  CI: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Build application
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          npm run build 2>&1 | tee reports/build.log
+      - name: Build summary
+        run: |
+          {
+            echo "## Build"
+            echo "Command: \`npm run build\`"
+            echo "Timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+            echo
+            echo '```'
+            tail -n 200 reports/build.log
+            echo '```'
+          } > reports/build.md
+          cat reports/build.md >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v3
+        with:
+          name: build-report
+          path: reports/
+          retention-days: 7
+
+  lint:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Run linters
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          npm run lint 2>&1 | tee reports/lint.log
+      - name: Lint summary
+        run: |
+          {
+            echo "## Lint"
+            echo "Command: \`npm run lint\`"
+            echo "Timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+            echo
+            echo '```'
+            tail -n 200 reports/lint.log
+            echo '```'
+          } > reports/lint.md
+          cat reports/lint.md >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v3
+        with:
+          name: lint-report
+          path: reports/
+          retention-days: 7
+
+  unit:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Run unit test suite
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          npm run test:unit:ci 2>&1 | tee reports/unit.log
+      - name: Collect coverage artifacts
+        run: |
+          mkdir -p reports/coverage
+          if [ -f coverage/unit/lcov.info ]; then cp coverage/unit/lcov.info reports/coverage/; fi
+          if [ -f coverage/unit/lcov-report/index.html ]; then cp coverage/unit/lcov-report/index.html reports/coverage/coverage.html; fi
+      - name: Unit summary
+        run: |
+          {
+            echo "## Unit Tests"
+            echo "Command: \`npm run test:unit:ci\`"
+            echo "Timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+            echo
+            echo '```'
+            tail -n 200 reports/unit.log
+            echo '```'
+          } > reports/unit.md
+          cat reports/unit.md >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v3
+        with:
+          name: unit-report
+          path: reports/
+          retention-days: 7
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run end-to-end tests
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          npx start-server-and-test "npm run dev -- --host 0.0.0.0 --port 5173" http://127.0.0.1:5173 "npm run test:e2e -- --run" 2>&1 | tee reports/e2e.log
+      - name: E2E summary
+        run: |
+          {
+            echo "## End-to-End Tests"
+            echo "Command: \`npx start-server-and-test ... npm run test:e2e -- --run\`"
+            echo "Timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+            echo
+            echo '```'
+            tail -n 200 reports/e2e.log
+            echo '```'
+          } > reports/e2e.md
+          cat reports/e2e.md >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v3
+        with:
+          name: e2e-report
+          path: reports/
+          retention-days: 7
+
+  web-vitals:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Verify Core Web Vitals budgets
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          npx start-server-and-test "npm run dev -- --host 0.0.0.0 --port 5173" http://127.0.0.1:5173 "npm run test:web-vitals" 2>&1 | tee reports/web-vitals.log
+      - name: Web vitals summary
+        run: |
+          {
+            echo "## Web Vitals"
+            echo "Command: \`npx start-server-and-test ... npm run test:web-vitals\`"
+            echo "Timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+            echo
+            echo '```'
+            tail -n 200 reports/web-vitals.log
+            echo '```'
+          } > reports/web-vitals.md
+          cat reports/web-vitals.md >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v3
+        with:
+          name: web-vitals-report
+          path: reports/
+          retention-days: 7
+
+  visual:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run visual regression tests
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          npx start-server-and-test "npm run dev -- --host 0.0.0.0 --port 5173" http://127.0.0.1:5173 "npm run test:visual" 2>&1 | tee reports/visual.log
+      - name: Collect visual baselines
+        run: |
+          mkdir -p reports/visual
+          if [ -d tests/visual/home.spec.ts-snapshots ]; then cp -r tests/visual/home.spec.ts-snapshots reports/visual/; fi
+      - name: Visual summary
+        run: |
+          {
+            echo "## Visual Regression"
+            echo "Command: \`npx start-server-and-test ... npm run test:visual\`"
+            echo "Timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+            echo
+            echo '```'
+            tail -n 200 reports/visual.log
+            echo '```'
+          } > reports/visual.md
+          cat reports/visual.md >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v3
+        with:
+          name: visual-report
+          path: reports/
+          retention-days: 7
+
+  lighthouse:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Run Lighthouse audit
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          npm run test:lighthouse 2>&1 | tee reports/lighthouse.log
+      - name: Collect Lighthouse artifacts
+        run: |
+          mkdir -p reports/lighthouse
+          if ls lighthouse/*.html >/dev/null 2>&1; then cp lighthouse/*.html reports/lighthouse/; fi
+          if ls lighthouse/*.json >/dev/null 2>&1; then cp lighthouse/*.json reports/lighthouse/; fi
+      - name: Lighthouse summary
+        run: |
+          {
+            echo "## Lighthouse"
+            echo "Command: \`npm run test:lighthouse\`"
+            echo "Timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+            echo
+            echo '```'
+            tail -n 200 reports/lighthouse.log
+            echo '```'
+          } > reports/lighthouse.md
+          cat reports/lighthouse.md >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v3
+        with:
+          name: lighthouse-report
+          path: reports/
+          retention-days: 7
+
+  bundle-size:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Enforce bundle budgets
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          npm run test:bundle 2>&1 | tee reports/bundle.log
+      - name: Bundle summary
+        run: |
+          {
+            echo "## Bundle Size"
+            echo "Command: \`npm run test:bundle\`"
+            echo "Timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+            echo
+            echo '```'
+            tail -n 200 reports/bundle.log
+            echo '```'
+          } > reports/bundle.md
+          cat reports/bundle.md >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v3
+        with:
+          name: bundle-report
+          path: reports/
+          retention-days: 7

@@ -35,3 +35,7 @@ playwright-report/
 *storybook.log
 storybook-static
 docs/.obsidian
+docs/brainstorm
+lighthouse
+reports
+reports/**
