@@ -1,14 +1,17 @@
-// vitest.config.unit.ts
-import { defineConfig, mergeConfig } from 'vitest/config'
-import base from './vitest.config'
+import { fileURLToPath, URL } from 'node:url'
 
-export default mergeConfig(
-  base,
-  defineConfig({
-    test: {
-      include: ['src/__tests__/**/*.unit.spec.ts'],
-      testTimeout: 30_000,
-      hookTimeout: 30_000,
+import { defineConfig } from 'vitest/config'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({
+  plugins: [vue()],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
-  }),
-)
+  },
+  test: {
+    include: ['src/__tests__/**/*.unit.spec.ts'],
+    environment: 'jsdom',
+  },
+})

@@ -34,3 +34,4 @@ playwright-report/
 .env
 *storybook.log
 storybook-static
+docs/.obsidian
