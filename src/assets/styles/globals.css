@@ -191,3 +191,88 @@
   font-size: var(--typography-text-body-2-font-size);
   line-height: var(--typography-text-body-2-line-height);
 }
+
+@utility container {
+  @apply mx-auto w-full px-4 sm:px-6;
+
+  max-width: 72rem;
+}
+
+@utility container-fluid {
+  @apply mx-auto w-full px-4 sm:px-6;
+
+  max-width: 100%;
+}
+
+:root {
+  --header-h: 64px;
+}
+
+@utility page {
+  @apply min-h-dvh flex flex-col gap-12 lg:gap-16;
+}
+
+@utility header-bar {
+  @apply border-b border-neutral-800;
+}
+
+@utility header-inner {
+  @apply container h-16 flex items-center justify-between;
+}
+
+@utility main-wrap {
+  @apply container flex flex-col gap-8 lg:gap-12;
+}
+
+@utility search-wrap {
+  @apply flex flex-col gap-3 md:flex-row md:items-stretch md:gap-4 lg:gap-4;
+}
+
+@utility content-grid {
+  @apply grid gap-3 md:gap-4 lg:gap-4 grid-cols-1;
+}
+
+@media (width >= 1024px) {
+  .content-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+@utility left-stack {
+  @apply flex flex-col gap-8 lg:gap-12;
+}
+
+@utility info-stack {
+  @apply flex flex-col gap-5 lg:gap-8;
+}
+
+@utility details-grid {
+  @apply grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5 lg:gap-6;
+}
+
+@utility daily-grid {
+  @apply grid gap-4 grid-cols-3 md:grid-cols-7;
+}
+
+@utility hourly-wrap {
+  @apply flex flex-col gap-4;
+}
+
+@utility hourly-header {
+  @apply bg-transparent;
+}
+
+@media (width >= 1024px) {
+  .hourly-header {
+    position: sticky;
+    top: var(--header-h);
+  }
+}
+
+@utility row-compact {
+  @apply flex items-center gap-1;
+}
+
+@utility card {
+  @apply rounded-2xl p-6 shadow-sm bg-neutral-900/50 border border-neutral-800;
+}

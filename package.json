@@ -28,6 +28,7 @@
     "test:bundle": "node scripts/bundle-budget.mjs",
     "coverage:serve": "http-server coverage/unit/lcov-report -o",
     "coverage:preview": "npm run test:unit:ci && npm run coverage:serve",
+    "coverage:badge": "node scripts/generate-badges.mjs",
     "test:lighthouse": "node scripts/lighthouse.mjs",
     "ci:local": "node scripts/run-ci.mjs"
   },

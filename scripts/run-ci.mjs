@@ -7,6 +7,7 @@ const steps = [
   { name: 'Build', command: 'npm run build' },
   { name: 'Lint', command: 'npm run lint' },
   { name: 'Unit Tests', command: 'npm run test:unit:ci' },
+  { name: 'Coverage Badge', command: 'npm run coverage:badge' },
   { name: 'End-to-End Tests', command: 'npm run test:e2e -- --run' },
   { name: 'Web Vitals', command: 'npm run test:web-vitals' },
   { name: 'Visual Regression', command: 'npm run test:visual' },
