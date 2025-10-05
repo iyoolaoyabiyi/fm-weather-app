@@ -4,8 +4,10 @@ import { mount } from '@vue/test-utils'
 import App from '../App.vue'
 
 describe('App', () => {
-  it('mounts renders properly', () => {
+  it('renders layout shell with accessible affordances', () => {
     const wrapper = mount(App)
-    expect(wrapper.text()).toContain('FM Weather App')
+    expect(wrapper.find('[href="#main-content"]').text()).toContain('Skip to main content')
+    expect(wrapper.find('h1').text()).toBe("How's the sky looking today?")
+    expect(wrapper.find('#main-content').exists()).toBe(true)
   })
 })

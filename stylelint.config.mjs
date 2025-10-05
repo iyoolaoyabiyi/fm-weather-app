@@ -16,5 +16,7 @@ export default {
         ignoreAtRules: ['tailwind', 'apply', 'layer', 'theme', 'utility'],
       },
     ],
+    'selector-class-pattern': null,
+    'at-rule-empty-line-before': null,
   },
 }

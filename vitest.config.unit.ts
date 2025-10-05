@@ -18,7 +18,13 @@ export default defineConfig({
       reportsDirectory: 'coverage/unit',
       reporter: ['text', 'lcov'],
       include: ['src/**/*.{ts,tsx,vue}'],
-      exclude: ['src/__tests__/**', 'src/main.ts', 'src/lib/tokens.generated.ts', 'tokens/**'],
+      exclude: [
+        'src/__tests__/**',
+        'src/stories/**',
+        'src/main.ts',
+        'src/lib/tokens.generated.ts',
+        'tokens/**',
+      ],
       thresholds: {
         lines: 85,
         statements: 85,

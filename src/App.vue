@@ -1,6 +1,7 @@
+<script setup lang="ts">
+import PageContainer from './components/containers/page-container.vue'
+</script>
+
 <template>
-  <main>
-    <h1 class="text-preset-2">FM Weather App</h1>
-    <p class="text-preset-5">A scaffold for the hackathon challenge.</p>
-  </main>
+  <PageContainer />
 </template>
