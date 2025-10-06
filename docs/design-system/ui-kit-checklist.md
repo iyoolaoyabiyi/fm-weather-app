@@ -24,12 +24,12 @@
 
 - [x] Units Dropdown (open/closed)
 - [x] Units Dropdown Card
-- [ ] Search Input (default, typing, error)
-- [ ] Dropdown
-  - [ ] Search
-  - [ ] Days
+- [x] Search Input (default, typing, error)
+- [x] Dropdown
+  - [x] Search
+  - [x] Days
 - [x] Weather Info (loading, populated)
-- [ ] Hourly Forecast Dropdown
+- [x] Hourly Forecast Dropdown
 - [x] Hourly Forecast Header
 - [x] Error state component
 - [x] No Result component

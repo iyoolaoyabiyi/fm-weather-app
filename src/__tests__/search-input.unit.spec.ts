@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 
 import SearchInput from '@/components/composite/search-input.vue'
 
@@ -14,10 +14,19 @@ describe('SearchInput', () => {
     focusSpy.mockRestore()
   })
 
-  it('updates the bound model as the user types', async () => {
+  it('updates the bound model as the user types and shows suggestions', async () => {
+    vi.useFakeTimers()
     const wrapper = mount(SearchInput)
     const input = wrapper.get('input')
-    await input.setValue('London')
-    expect(wrapper.text()).toContain('London')
+    await input.setValue('San')
+    expect((input.element as HTMLInputElement).value).toBe('San')
+
+    vi.advanceTimersByTime(400)
+    await flushPromises()
+
+    const options = wrapper.findAll('[role="option"]')
+    expect(options.length).toBeGreaterThan(0)
+    expect(options[0]?.text()).toContain('San')
+    vi.useRealTimers()
   })
 })

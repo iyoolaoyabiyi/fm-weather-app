@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import ButtonComponent from '@/components/atomic/button-component.vue'
 import SkeletonComponent from '@/components/atomic/skeleton-component.vue'
 import { computed, reactive } from 'vue'
 import HourlyForecastItem from '../atomic/hourly-forecast-item.vue'
+import HourlyForecastDropdown from '../composite/hourly-forecast-dropdown.vue'
 
 const app = reactive({
   status: {
@@ -20,11 +20,7 @@ const isPopulated = computed(() => !app.status.loading && app.status.populated)
   >
     <header class="flex justify-between items-center sticky top-0 bg-neutral-800 pt-300 z-2">
       <h3 id="hourly-forecast-title" class="text-preset-5">Hourly forecast</h3>
-      <div>
-        <ButtonComponent variant="default" default-variant="v2" left-icon="caret">
-          Monday
-        </ButtonComponent>
-      </div>
+      <HourlyForecastDropdown />
     </header>
     <template v-if="app.status.loading">
       <SkeletonComponent variant="list" v-for="id in 24" :key="id" />

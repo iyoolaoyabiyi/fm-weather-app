@@ -25,8 +25,10 @@ describe('ButtonComponent', () => {
       },
     })
 
-    const icon = wrapper.get('img[alt="Dropdown Icon"]')
+    const icon = wrapper.get('img')
     expect(icon.element).toBeInstanceOf(HTMLImageElement)
+    expect(icon.attributes('alt')).toBe('')
+    expect(icon.attributes('aria-hidden')).toBe('true')
     expect(wrapper.get('button').attributes('aria-disabled')).toBeUndefined()
   })
 
@@ -77,7 +79,7 @@ describe('ButtonComponent', () => {
     })
 
     expect(wrapper.findAll('.custom-icon')).toHaveLength(1)
-    expect(wrapper.findAll('img[alt="Dropdown Icon"]')).toHaveLength(0)
+    expect(wrapper.findAll('img')).toHaveLength(0)
   })
 
   it('applies alternate default variant styles', () => {

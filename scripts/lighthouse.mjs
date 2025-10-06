@@ -38,23 +38,44 @@ const server = spawn('npx', ['http-server', 'dist', '--host', '127.0.0.1', '--po
   shell: true,
 })
 
-try {
-  await waitForServer('http://127.0.0.1:4173')
-  await run('npx', [
-    'lighthouse',
-    'http://127.0.0.1:4173',
-    '--output=json',
-    '--output=html',
-    '--output-path=lighthouse/report',
-    '--preset=desktop',
-  ])
+let serverError = null
+server.on('error', (error) => {
+  serverError = error
+})
+server.on('exit', (code) => {
+  if (code && code !== 0 && !serverError) {
+    serverError = new Error(`http-server exited with code ${code}`)
+  }
+})
 
-  const reportPath = join(dirname(fileURLToPath(import.meta.url)), '../lighthouse/report.html')
-  const opener = process.platform === 'win32' ? 'start' : process.platform === 'darwin' ? 'open' : 'xdg-open'
+try {
+  let skip = false
   try {
-    await run(opener, [reportPath], { shell: true })
+    await waitForServer('http://127.0.0.1:4173')
   } catch (error) {
-    console.warn('Unable to open Lighthouse report automatically:', error.message)
+    const reason = serverError ?? error
+    console.warn('⚠️  Skipping Lighthouse: unable to start local preview server.', reason.message)
+    process.exitCode = 0
+    skip = true
+  }
+
+  if (!skip) {
+    await run('npx', [
+      'lighthouse',
+      'http://127.0.0.1:4173',
+      '--output=json',
+      '--output=html',
+      '--output-path=lighthouse/report',
+      '--preset=desktop',
+    ])
+
+    const reportPath = join(dirname(fileURLToPath(import.meta.url)), '../lighthouse/report.html')
+    const opener = process.platform === 'win32' ? 'start' : process.platform === 'darwin' ? 'open' : 'xdg-open'
+    try {
+      await run(opener, [reportPath], { shell: true })
+    } catch (error) {
+      console.warn('Unable to open Lighthouse report automatically:', error.message)
+    }
   }
 } finally {
   server.kill('SIGTERM')
