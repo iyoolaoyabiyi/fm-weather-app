@@ -1,6 +1,10 @@
 import { fetchAndMapForecast } from '@/services/weather.service'
 import type { CurrentConditions, DayBlock, HourBlock } from '@/services/weather.service'
-import type { Location } from '@/services/location.service'
+import {
+  FALLBACK_LOCATION,
+  resolveInitialLocation,
+  type Location,
+} from '@/services/location.service'
 import useAppStore from './app'
 import { HttpError } from '@/lib/http'
 import { defineStore } from 'pinia'
@@ -50,6 +54,27 @@ const useWeatherStore = defineStore('weather', {
         const msg = e instanceof HttpError ? e.message : 'Failed to load weather'
         if (requestId === this.location.requestId) app.fail(msg)
         throw e
+      }
+    },
+    async bootstrap(): Promise<void> {
+      try {
+        await this.loadAll(FALLBACK_LOCATION)
+      } catch {
+        // loadAll already recorded the failure state on the app store
+      }
+    },
+    async loadCurrentLocation(): Promise<void> {
+      const app = useAppStore()
+      try {
+        const location = await resolveInitialLocation()
+        await this.loadAll(location)
+      } catch (error) {
+        const message =
+          error instanceof Error && error.message
+            ? error.message
+            : 'Unable to determine your location'
+        if (app.status !== 'error') app.fail(message)
+        throw error
       }
     },
   },

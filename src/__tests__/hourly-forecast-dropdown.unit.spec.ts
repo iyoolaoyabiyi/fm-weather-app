@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import dayjs from 'dayjs'
+import dayjs from '@/lib/dayjs'
 
 import HourlyForecastDropdown from '@/components/composite/hourly-forecast-dropdown.vue'
 import useWeatherStore from '@/stores/weather'

@@ -6,7 +6,7 @@ import UnitsDropdown from '../composite/units-dropdown.vue'
 <template>
   <header class="app-header">
     <div>
-      <img :src="appLogo" alt="App Logo" />
+      <img :src="appLogo" alt="App Logo" width="197" height="40" decoding="async" loading="eager" />
     </div>
     <UnitsDropdown />
   </header>

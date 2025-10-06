@@ -1,13 +1,23 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
 import SkipToContent from '@/components/a11y/skip-to-content.vue'
 import HeaderContaner from '@/components/containers/header-container.vue'
 import MainContent from './main-content.vue'
-import { reactive } from 'vue'
 import ApiError from '../atomic/api-error.vue'
-const app = reactive({
-  status: {
-    error: false,
-  },
+import useAppStore from '@/stores/app'
+import useWeatherStore from '@/stores/weather'
+
+const appStore = useAppStore()
+const weatherStore = useWeatherStore()
+const { status, lastError } = storeToRefs(appStore)
+
+const handleRetry = () => {
+  void weatherStore.bootstrap()
+}
+
+onMounted(() => {
+  void weatherStore.bootstrap()
 })
 </script>
 
@@ -15,10 +25,10 @@ const app = reactive({
   <div class="app-page">
     <SkipToContent />
     <HeaderContaner />
-    <template v-if="!app.status.error">
+    <template v-if="status !== 'error'">
       <h1 class="text-preset-2 text-center">How's the sky looking today?</h1>
       <MainContent />
     </template>
-    <ApiError v-else />
+    <ApiError v-else :message="lastError" @retry="handleRetry" />
   </div>
 </template>

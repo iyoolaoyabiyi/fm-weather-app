@@ -1,11 +1,6 @@
 import http from '@/lib/http'
-import dayjs from 'dayjs'
-import utc from 'dayjs/plugin/utc'
-import tz from 'dayjs/plugin/timezone'
+import dayjs from '@/lib/dayjs'
 import type { Location } from './location.service'
-
-dayjs.extend(utc)
-dayjs.extend(tz)
 
 export type IconKey = 'clear' | 'partly' | 'cloudy' | 'fog' | 'rain' | 'snow' | 'storm' | 'unknown'
 

@@ -1,69 +1,57 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import * as locationService from '@/services/location.service'
 
-vi.mock('@/lib/http', () => ({
-  default: vi.fn(),
-}))
+const { resolveInitialLocation, FALLBACK_LOCATION } = locationService
 
-import http from '@/lib/http'
-import { searchCity } from '@/services/location.service'
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
-const mockedHttp = vi.mocked(http)
+describe('resolveInitialLocation', () => {
+  it('returns reverse geocoded location when coordinates are available', async () => {
+    const coords = { lat: 40.7128, lon: -74.006 }
+    const mappedLocation = {
+      name: 'New York, US',
+      lat: coords.lat,
+      lon: coords.lon,
+      timezone: 'America/New_York',
+    }
 
-describe('searchCity', () => {
-  beforeEach(() => {
-    mockedHttp.mockReset()
+    vi.spyOn(locationService, 'getCurrentCoordinates').mockResolvedValueOnce(coords)
+    vi.spyOn(locationService, 'reverseLookup').mockResolvedValueOnce(mappedLocation)
+    const lookupByIpSpy = vi.spyOn(locationService, 'lookupByIp')
+
+    const result = await resolveInitialLocation()
+
+    expect(result).toEqual(mappedLocation)
+    expect(locationService.reverseLookup).toHaveBeenCalledExactlyOnceWith(coords.lat, coords.lon)
+    expect(lookupByIpSpy).not.toHaveBeenCalled()
   })
 
-  it('maps geocoding results into location models', async () => {
-    mockedHttp.mockResolvedValueOnce({
-      results: [
-        {
-          name: 'Lisbon',
-          country_code: 'PT',
-          latitude: 38.7369,
-          longitude: -9.1427,
-          timezone: 'Europe/Lisbon',
-        },
-        {
-          name: 'Porto',
-          country_code: 'PT',
-          latitude: 41.1579,
-          longitude: -8.6291,
-          timezone: 'Europe/Lisbon',
-        },
-      ],
-    })
+  it('falls back to IP lookup when geolocation fails', async () => {
+    vi.spyOn(locationService, 'getCurrentCoordinates').mockRejectedValueOnce(new Error('denied'))
+    vi.spyOn(locationService, 'reverseLookup').mockResolvedValueOnce(null)
 
-    const locations = await searchCity('port')
+    const ipLocation = {
+      name: 'Berlin, DE',
+      lat: 52.52,
+      lon: 13.405,
+      timezone: 'Europe/Berlin',
+    }
 
-    expect(mockedHttp).toHaveBeenCalledTimes(1)
-    const firstCall = mockedHttp.mock.calls[0]
-    if (!firstCall) throw new Error('http mock was not invoked')
-    const [url] = firstCall
-    expect(url).toContain('https://geocoding-api.open-meteo.com/v1/search?')
-    expect(url).toContain('name=port')
-    expect(url).toContain('count=5')
+    vi.spyOn(locationService, 'lookupByIp').mockResolvedValueOnce(ipLocation)
 
-    expect(locations).toEqual([
-      {
-        name: 'Lisbon, PT',
-        lat: 38.7369,
-        lon: -9.1427,
-        timezone: 'Europe/Lisbon',
-      },
-      {
-        name: 'Porto, PT',
-        lat: 41.1579,
-        lon: -8.6291,
-        timezone: 'Europe/Lisbon',
-      },
-    ])
+    const result = await resolveInitialLocation()
+
+    expect(result).toEqual(ipLocation)
   })
 
-  it('returns an empty array when the API omits results', async () => {
-    mockedHttp.mockResolvedValueOnce({})
+  it('returns fallback location when all strategies fail', async () => {
+    vi.spyOn(locationService, 'getCurrentCoordinates').mockRejectedValueOnce(new Error('denied'))
+    vi.spyOn(locationService, 'lookupByIp').mockResolvedValueOnce(null)
 
-    const locations = await searchCity('missing')
-    expect(locations).toEqual([])
+    const result = await resolveInitialLocation()
+
+    expect(result).toEqual(FALLBACK_LOCATION)
   })
 })

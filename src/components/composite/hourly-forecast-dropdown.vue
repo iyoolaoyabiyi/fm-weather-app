@@ -9,7 +9,7 @@ import {
   type ComponentPublicInstance,
 } from 'vue'
 import { storeToRefs } from 'pinia'
-import dayjs from 'dayjs'
+import dayjs from '@/lib/dayjs'
 import ButtonComponent from '../atomic/button-component.vue'
 import DropdownComponent from './dropdown-component.vue'
 import useWeatherStore from '@/stores/weather'

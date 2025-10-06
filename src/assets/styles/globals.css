@@ -200,7 +200,7 @@
   }
 
   .app-header {
-    @apply flex w-full items-center justify-between p-0;
+    @apply flex flex-col sm:flex-row gap-200 w-full items-start sm:items-center justify-between p-0;
   }
 
   .btn {
