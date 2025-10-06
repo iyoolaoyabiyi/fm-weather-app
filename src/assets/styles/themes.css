@@ -29,4 +29,7 @@
   --skeleton-default: var(--color-neutral-800);
   --skeleton-secondary: var(--color-neutral-700);
   --skeleton-border: var(--color-neutral-600);
+  --dropdown-default: var(--color-neutral-800);
+  --dropdown-days-border: var(--color-neutral-600);
+  --dropdown-search-border: var(--color-neutral-700);
 }

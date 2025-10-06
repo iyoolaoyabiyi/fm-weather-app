@@ -2,48 +2,48 @@
 
 ## Atomic Components
 
-- [ ] Logo
-- [ ] Button (default, hover, focus, disabled, active(dropdown)
-  - [ ] Default
-  - [ ] Primary
-  - [ ] Dropdown
-- [ ] Input (default, typing, hover, focus, error)
-- [ ] Icons
-  - [ ] Display
-  - [ ] Weather
-- [ ] Divider
-- [ ] Weather Details Item (loading, populated)
-- [ ] Daily Forecast Item (loading, populated)
-- [ ] Hourly Forecast Item (loading, populated)
-- [ ] Skeleton
-  - [ ] Container
-  - [ ] Card,
-  - [ ] List
+- [x] Logo
+- [x] Button (default, hover, focus, disabled, active(dropdown)
+  - [x] Default
+  - [x] Primary
+  - [x] Dropdown
+- [x] Input (default, typing, hover, focus, error)
+- [x] Icons
+  - [x] Display
+  - [x] Weather
+- [x] Divider
+- [x] Weather Details Item (loading, populated)
+- [x] Daily Forecast Item (loading, populated)
+- [x] Hourly Forecast Item (loading, populated)
+- [x] Skeleton
+  - [x] Container
+  - [x] Card,
+  - [x] List
 
 ## Composite Components
 
-- [ ] Units Dropdown (open/closed)
-- [ ] Units Dropdown Card
+- [x] Units Dropdown (open/closed)
+- [x] Units Dropdown Card
 - [ ] Search Input (default, typing, error)
 - [ ] Dropdown
   - [ ] Search
   - [ ] Days
-- [ ] Weather Info (loading, populated)
+- [x] Weather Info (loading, populated)
 - [ ] Hourly Forecast Dropdown
-- [ ] Hourly Forecast Header
-- [ ] Error state component
-- [ ] No Result component
+- [x] Hourly Forecast Header
+- [x] Error state component
+- [x] No Result component
 
 ## Containers
 
-- [ ] Page (Header, Title, Main Content)
-- [ ] Header (Logo, Buttons, Units Dropdown)
-- [ ] Main Content (loading, populated, error)
-- [ ] Search Container
-- [ ] Content Container
-- [ ] Left Content
-- [ ] Hourly Forecast Container
-- [ ] Weather Info Container
-- [ ] Weather Details Container
-- [ ] Daily Forecast Container
-- [ ] Daily Forecast
+- [x] Page (Header, Title, Main Content)
+- [x] Header (Logo, Buttons, Units Dropdown)
+- [x] Main Content (loading, populated, error)
+- [x] Search Container
+- [x] Content Container
+- [x] Left Content
+- [x] Hourly Forecast Container
+- [x] Weather Info Container
+- [x] Weather Details Container
+- [x] Daily Forecast Container
+- [x] Daily Forecast

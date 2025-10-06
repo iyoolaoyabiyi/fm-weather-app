@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, useSlots } from 'vue'
-import dropdownIcon from '@/assets/images/icon-dropdown.svg'
-import checkIcon from '@/assets/images/icon-checkmark.svg'
+import IconComponent from '@/components/atomic/icon-component.vue'
 
 type ButtonVariant = 'primary' | 'default' | 'dropdown'
 type DefaultVariant = 'v1' | 'v2' //padding difference
@@ -116,10 +115,10 @@ const handleClick = (e: MouseEvent) => {
     <slot v-if="hasRightIcon" name="icon-right"></slot>
     <span v-if="shouldShowLeftIcon">
       <slot v-if="leftIcon === 'caret'" name="caret">
-        <img :src="dropdownIcon" alt="Dropdown Icon" />
+        <IconComponent variant="display" type="dropdown" size="sm" decorative />
       </slot>
       <slot v-else-if="leftIcon === 'check'" name="check">
-        <img :src="checkIcon" alt="Check Icon" />
+        <IconComponent variant="display" type="checkmark" size="sm" decorative />
       </slot>
     </span>
   </button>

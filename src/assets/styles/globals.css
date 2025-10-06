@@ -92,11 +92,11 @@
   --leading-120: var(--type-leading-120);
   --tracking-tight: var(--type-tracking-tight);
   --tracking-normal: var(--type-tracking-normal);
-  --font-weight-300: var(--type-weight-300);
-  --font-weight-400: var(--type-weight-400);
-  --font-weight-500: var(--type-weight-500);
-  --font-weight-600: var(--type-weight-600);
-  --font-weight-700: var(--type-weight-700);
+  --font-weight-light: var(--type-weight-300);
+  --font-weight-normal: var(--type-weight-400);
+  --font-weight-medium: var(--type-weight-500);
+  --font-weight-semibold: var(--type-weight-600);
+  --font-weight-bold: var(--type-weight-700);
   --screen-xxs: var(--breakpoints-xxs);
   --screen-xs: var(--breakpoints-xs);
   --screen-sm: var(--breakpoints-sm);
@@ -132,6 +132,9 @@
   --color-skeleton-default: var(--skeleton-default);
   --color-skeleton-secondary: var(--skeleton-secondary);
   --color-skeleton-border: var(--skeleton-border);
+  --color-dropdown-default: var(--dropdown-default);
+  --color-dropdown-days-border: var(--dropdown-days-border);
+  --color-dropdown-search-border: var(--dropdown-search-border);
 }
 
 @layer base {
@@ -140,6 +143,9 @@
   }
 }
 
+@utility text-preset-0.5 {
+  @apply font-sans italic font-semibold text-52 leading-100 -tracking-tight;
+}
 @utility text-preset-1 {
   @apply font-sans italic font-semibold text-96 leading-100 -tracking-tight;
 }
@@ -153,6 +159,9 @@
   @apply font-sans font-bold text-28 leading-120;
 }
 @utility text-preset-5 {
+  @apply font-sans font-medium text-20 leading-120;
+}
+@utility text-preset-5-medium {
   @apply font-sans font-medium text-20 leading-120;
 }
 @utility text-preset-6 {
@@ -187,7 +196,7 @@
   }
 
   .skip-link {
-    @apply absolute -translate-x-[999px] top-200 inline-flex items-center gap-125 rounded-8 bg-neutral-0 px-200 py-150 font-600 text-neutral-900 shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-[left,transform] duration-150 ease-linear -translate-y-2 z-50 focus:left-100 focus:translate-x-0 focus:border-2 focus:border-neutral-900 self-start;
+    @apply absolute -translate-x-[999px] top-200 inline-flex items-center gap-125 rounded-8 bg-neutral-0 px-200 py-150 font-semibold text-neutral-900 shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-[left,transform] duration-150 ease-linear -translate-y-2 z-50 focus:left-100 focus:translate-x-0 focus:border-2 focus:border-neutral-900 self-start;
   }
 
   .app-header {
@@ -216,6 +225,10 @@
 
   .btn--dropdown {
     @apply bg-btn-dropdown text-preset-7 px-100 py-125 flex justify-between items-center gap-125 rounded-8 w-full hover:bg-btn-dropdown-hover focus:bg-btn-dropdown-hover active:bg-btn-dropdown-hover;
+  }
+
+  .btn--dropdown[data-selected='true'] {
+    @apply bg-neutral-700;
   }
 
   .main-content {
@@ -251,7 +264,7 @@
   }
 
   .search--container {
-    @apply cursor-text flex flex-col md:flex-row justify-center items-center gap-200 w-auto lg:w-2/4 self-center;
+    @apply cursor-text flex flex-col md:flex-row justify-center items-center gap-200 w-full lg:w-2/4 self-center;
   }
 
   .search--input {
@@ -268,5 +281,13 @@
 
   .left--container {
     @apply col-span-1 lg:col-span-2 flex flex-col gap-400 lg:gap-600;
+  }
+
+  .dropdown--days {
+    @apply border-1 border-dropdown-days-border;
+  }
+
+  .dropdown--search {
+    @apply border-1 border-dropdown-search-border;
   }
 }

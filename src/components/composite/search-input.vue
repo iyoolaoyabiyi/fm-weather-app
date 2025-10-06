@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import searchIcon from '@/assets/images/icon-search.svg'
+import IconComponent from '@/components/atomic/icon-component.vue'
 
 const searchInput = ref('')
 const inputEl = ref<null | HTMLInputElement>(null)
@@ -11,7 +11,7 @@ function focusOnInput() {
 <template>
   <div class="search--input">
     <div class="search__input" @click="focusOnInput">
-      <img :src="searchIcon" alt="Search Icon" class="w-250 h-250" />
+      <IconComponent variant="display" type="search" size="md" decorative />
       <input
         type="text"
         id="searchInput"
