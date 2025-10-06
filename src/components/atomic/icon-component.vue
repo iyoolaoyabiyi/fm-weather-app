@@ -104,6 +104,12 @@ const altText = computed(() => {
 })
 
 const ariaHidden = computed(() => (props.decorative ? 'true' : undefined))
+
+const loadingMode = computed<'lazy' | 'eager'>(() => {
+  const attrValue = 'loading' in attrs ? (attrs.loading as string | undefined) : undefined
+  if (attrValue === 'lazy' || attrValue === 'eager') return attrValue
+  return props.variant === 'weather' ? 'lazy' : 'eager'
+})
 </script>
 
 <template>
@@ -112,6 +118,8 @@ const ariaHidden = computed(() => (props.decorative ? 'true' : undefined))
     :src="src"
     :alt="altText"
     :aria-hidden="ariaHidden"
+    :loading="loadingMode"
+    decoding="async"
     :class="['icon', sizeClass]"
   />
 </template>

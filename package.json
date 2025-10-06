@@ -30,7 +30,8 @@
     "coverage:preview": "npm run test:unit:ci && npm run coverage:serve",
     "coverage:badge": "node scripts/generate-badges.mjs",
     "test:lighthouse": "node scripts/lighthouse.mjs",
-    "ci:local": "node scripts/run-ci.mjs"
+    "ci:local": "node scripts/run-ci.mjs",
+    "deploy": "gh-pages -d dist"
   },
   "lint-staged": {
     "*.{ts,vue,js,json,md}": [
@@ -75,6 +76,7 @@
     "eslint-plugin-playwright": "^2.2.2",
     "eslint-plugin-storybook": "^9.1.10",
     "eslint-plugin-vue": "~10.4.0",
+    "gh-pages": "^6.3.0",
     "http-server": "^14.1.1",
     "husky": "^9.1.7",
     "jiti": "^2.5.1",

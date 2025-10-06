@@ -1,6 +1,29 @@
 import { describe, it, expect, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 
+vi.mock('@/services/location.service', async () => {
+  const actual = await vi.importActual<typeof import('@/services/location.service')>(
+    '@/services/location.service',
+  )
+  return {
+    ...actual,
+    searchCity: vi.fn().mockResolvedValue([
+      {
+        name: 'San Francisco, US',
+        lat: 37.7749,
+        lon: -122.4194,
+        timezone: 'America/Los_Angeles',
+      },
+      {
+        name: 'San Jose, US',
+        lat: 37.3382,
+        lon: -121.8863,
+        timezone: 'America/Los_Angeles',
+      },
+    ]),
+  }
+})
+
 import SearchInput from '@/components/composite/search-input.vue'
 
 describe('SearchInput', () => {

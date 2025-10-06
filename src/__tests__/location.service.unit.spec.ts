@@ -1,8 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as locationService from '@/services/location.service'
 
-const { resolveInitialLocation, FALLBACK_LOCATION } = locationService
-
 afterEach(() => {
   vi.restoreAllMocks()
 })
@@ -17,11 +15,13 @@ describe('resolveInitialLocation', () => {
       timezone: 'America/New_York',
     }
 
-    vi.spyOn(locationService, 'getCurrentCoordinates').mockResolvedValueOnce(coords)
-    vi.spyOn(locationService, 'reverseLookup').mockResolvedValueOnce(mappedLocation)
-    const lookupByIpSpy = vi.spyOn(locationService, 'lookupByIp')
+    vi.spyOn(locationService, 'getCurrentCoordinates').mockImplementation(async () => coords)
+    vi.spyOn(locationService, 'reverseLookup').mockImplementation(async () => mappedLocation)
+    const lookupByIpSpy = vi
+      .spyOn(locationService, 'lookupByIp')
+      .mockImplementation(async () => null)
 
-    const result = await resolveInitialLocation()
+    const result = await locationService.resolveInitialLocation()
 
     expect(result).toEqual(mappedLocation)
     expect(locationService.reverseLookup).toHaveBeenCalledExactlyOnceWith(coords.lat, coords.lon)
@@ -29,29 +29,33 @@ describe('resolveInitialLocation', () => {
   })
 
   it('falls back to IP lookup when geolocation fails', async () => {
-    vi.spyOn(locationService, 'getCurrentCoordinates').mockRejectedValueOnce(new Error('denied'))
-    vi.spyOn(locationService, 'reverseLookup').mockResolvedValueOnce(null)
+    vi.spyOn(locationService, 'getCurrentCoordinates').mockImplementation(async () => {
+      throw new Error('denied')
+    })
+    vi.spyOn(locationService, 'reverseLookup').mockImplementation(async () => null)
 
     const ipLocation = {
-      name: 'Berlin, DE',
-      lat: 52.52,
-      lon: 13.405,
-      timezone: 'Europe/Berlin',
+      name: 'Lagos, NG',
+      lat: 6.5244,
+      lon: 3.3792,
+      timezone: 'Africa/Lagos',
     }
 
-    vi.spyOn(locationService, 'lookupByIp').mockResolvedValueOnce(ipLocation)
+    vi.spyOn(locationService, 'lookupByIp').mockImplementation(async () => ipLocation)
 
-    const result = await resolveInitialLocation()
+    const result = await locationService.resolveInitialLocation()
 
     expect(result).toEqual(ipLocation)
   })
 
   it('returns fallback location when all strategies fail', async () => {
-    vi.spyOn(locationService, 'getCurrentCoordinates').mockRejectedValueOnce(new Error('denied'))
-    vi.spyOn(locationService, 'lookupByIp').mockResolvedValueOnce(null)
+    vi.spyOn(locationService, 'getCurrentCoordinates').mockImplementation(async () => {
+      throw new Error('denied')
+    })
+    vi.spyOn(locationService, 'lookupByIp').mockImplementation(async () => null)
 
-    const result = await resolveInitialLocation()
+    const result = await locationService.resolveInitialLocation()
 
-    expect(result).toEqual(FALLBACK_LOCATION)
+    expect(result).toEqual(locationService.FALLBACK_LOCATION)
   })
 })
