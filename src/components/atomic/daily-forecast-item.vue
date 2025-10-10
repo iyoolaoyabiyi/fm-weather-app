@@ -27,7 +27,7 @@ const handleSelect = () => {
   <li class="list-none">
     <button
       type="button"
-      class="btn px-125 py-200 bg-neutral-800 border flex flex-col gap-200 rounded-12 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+      class="btn px-125 py-200 bg-neutral-800 border flex flex-col gap-200 rounded-12 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 w-full"
       :class="props.selected ? 'border-primary-400 text-primary-050' : 'border-neutral-600'"
       :aria-pressed="props.selected"
       @click="handleSelect"
